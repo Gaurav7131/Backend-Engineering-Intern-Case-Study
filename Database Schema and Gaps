@@ -1,0 +1,19 @@
+Part 2: Database Design (25 minutes)
+1. Proposed Schema:
+Companies: id (PK), name, created_at
+Warehouses: id (PK), company_id (FK), name, location
+Products: id (PK), sku (Unique), name, price (Decimal), is_bundle (Boolean)
+Inventory: id (PK), product_id (FK), warehouse_id (FK), quantity (Int)
+Suppliers: id (PK), name, contact_email
+Product_Suppliers: product_id (FK), supplier_id (FK)
+Bundles: parent_product_id (FK), child_product_id (FK), quantity
+Stock_Logs: id (PK), product_id, warehouse_id, change_amount, reason, timestamp
+
+2. Gaps Identified
+Thresholds: We need a min_stock_level per product or per warehouse to trigger alerts.
+Sales Data: To satisfy Part 3 (only alert for products with recent sales), we need a Sales or Orders table.
+Currency: Does the system support multiple currencies for different companies?
+
+3. Decisions
+Indexing: Added an index on sku and (product_id, warehouse_id) for fast lookups.
+Decimal Type: Used Decimal(10,2) for price to avoid floating-point math errors common in finance.
